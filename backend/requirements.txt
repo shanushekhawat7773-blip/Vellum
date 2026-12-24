@@ -1,0 +1,19 @@
+# Core API, config, auth, database, testing
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+pydantic>=2.11.4,<3.0.0
+pydantic-settings==2.9.1
+argon2-cffi==23.1.0
+python-multipart>=0.0.20
+httpx==0.28.1
+pytest==8.3.5
+
+# PDF ingestion, BM25, charts, Gemini API
+pymupdf>=1.25.0
+rank-bm25>=0.2.2
+numpy>=2.0.0
+matplotlib>=3.9.0
+google-genai>=1.0.0
+
+# Optional dense & cross-encoder retrieval (install for dense / hybrid_rrf / hybrid_rerank):
+# pip install chromadb sentence-transformers

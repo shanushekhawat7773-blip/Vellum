@@ -1,0 +1,1 @@
+"""StudyRAG backend application package."""

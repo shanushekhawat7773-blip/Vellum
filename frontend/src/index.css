@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Archival Paper light theme (RGB triplets so Tailwind /opacity modifiers work cleanly) */
+  --bg-canvas-rgb: 241 237 229;
+  --bg-surface-rgb: 252 251 247;
+  --bg-subtle-rgb: 234 228 216;
+  --border-line-rgb: 216 208 194;
+  --border-strong-rgb: 180 169 151;
+  --text-primary-rgb: 27 25 23;
+  --text-secondary-rgb: 86 79 70;
+  --accent-rgb: 45 58 140;
+  --accent-hover-rgb: 31 42 107;
+  --accent-soft-rgb: 236 239 249;
+  --highlight-bg-rgb: 246 233 166;
+  --highlight-bar-rgb: 185 142 29;
+
+  --bg-canvas: rgb(var(--bg-canvas-rgb));
+  --bg-surface: rgb(var(--bg-surface-rgb));
+  --bg-subtle: rgb(var(--bg-subtle-rgb));
+  --border-line: rgb(var(--border-line-rgb));
+  --border-strong: rgb(var(--border-strong-rgb));
+  --text-primary: rgb(var(--text-primary-rgb));
+  --text-secondary: rgb(var(--text-secondary-rgb));
+  --accent: rgb(var(--accent-rgb));
+  --accent-hover: rgb(var(--accent-hover-rgb));
+  --accent-soft: rgb(var(--accent-soft-rgb));
+  --highlight-bg: rgb(var(--highlight-bg-rgb));
+  --highlight-bar: rgb(var(--highlight-bar-rgb));
+  --sheet-shadow: 0 1px 0 rgba(27, 25, 23, 0.06), 0 8px 24px -14px rgba(27, 25, 23, 0.16);
+  color-scheme: light;
+}
+
+.dark {
+  /* Midnight Folio dark theme (WCAG AA+ contrast) */
+  --bg-canvas-rgb: 18 17 15;
+  --bg-surface-rgb: 27 25 23;
+  --bg-subtle-rgb: 36 33 29;
+  --border-line-rgb: 54 49 43;
+  --border-strong-rgb: 83 74 63;
+  --text-primary-rgb: 239 234 224;
+  --text-secondary-rgb: 173 164 150;
+  --accent-rgb: 149 165 246;
+  --accent-hover-rgb: 180 192 250;
+  --accent-soft-rgb: 30 34 58;
+  --highlight-bg-rgb: 74 62 21;
+  --highlight-bar-rgb: 214 177 70;
+  --sheet-shadow: 0 1px 0 rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  /* Ultra-lightweight pure-CSS linen grain (zero HTTP requests) */
+  background-image: radial-gradient(rgba(27, 25, 23, 0.045) 0.55px, transparent 0.55px);
+  background-size: 14px 14px;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.dark body {
+  background-image: radial-gradient(rgba(239, 234, 224, 0.035) 0.55px, transparent 0.55px);
+}
+
+@layer components {
+  .paper-sheet {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-line);
+    box-shadow: var(--sheet-shadow);
+  }
+
+  .editorial-kicker {
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .paper-highlight {
+    background-color: var(--highlight-bg);
+    color: var(--text-primary);
+    border-left: 2px solid var(--highlight-bar);
+    padding: 0.08rem 0.25rem;
+    border-radius: 2px;
+  }
+
+  .booktabs-rule {
+    border-top: 1.5px solid var(--text-primary);
+    border-bottom: 1.5px solid var(--text-primary);
+  }
+
+  .footnote-rule {
+    width: 6rem;
+    border-top: 1px solid var(--border-strong);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth slim scrollbars suited to paper sheets */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-line);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Crisp fountain-ink focus rings for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
