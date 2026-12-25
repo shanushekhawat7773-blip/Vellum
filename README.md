@@ -1,5 +1,7 @@
 # Vellum
 
+[![CI](https://github.com/shanushekhawat7773-blip/Vellum/actions/workflows/ci.yml/badge.svg)](https://github.com/shanushekhawat7773-blip/Vellum/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Cited course PDF reading workspace & retrieval evaluation lab.**
 
 Upload course PDFs, ask questions in a calm archival-paper reading interface, verify every claim against its exact highlighted passage in the Source Folio, and measure which retrieval method actually performs best on your own documents—with zero invented metrics.
